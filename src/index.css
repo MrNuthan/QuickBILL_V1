@@ -1,0 +1,417 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Manrope", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* QuickBill Signature Burgundy, Deep Wine & Muted Gold Palette */
+  --color-wine-50: #FBF4F6;
+  --color-wine-100: #F6E5EA;
+  --color-wine-200: #ECC7D2;
+  --color-wine-300: #DE9AB0;
+  --color-wine-400: #C96585;
+  --color-wine-500: #A93B5E;
+  --color-wine-600: #8B2B4B;
+  --color-wine-700: #70243D;
+  --color-wine-800: #5A1B31;
+  --color-wine-900: #451426;
+  --color-wine-950: #290B16;
+
+  /* Muted Gold Architectural Highlight */
+  --color-gold-300: #E5CD96;
+  --color-gold-400: #D5B36A;
+  --color-gold-500: #BC964B;
+
+  /* Architectural Charcoal & Warm Stone Scale */
+  --color-charcoal-950: #0E0D11;
+  --color-charcoal-900: #151319;
+  --color-charcoal-850: #1C1A22;
+  --color-charcoal-800: #25232B;
+  --color-charcoal-700: #33303B;
+  --color-stone-50: #F7F5F1;
+  --color-stone-100: #EFECE6;
+  --color-stone-200: #E6E1DA;
+  --color-stone-300: #D7D1C8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-wine-500);
+    outline-offset: 2px;
+  }
+
+  .dark body {
+    letter-spacing: 0.004em;
+  }
+}
+
+/* ============================================================================
+   QuickBill Signature Typography Hierarchy (Manrope Display + Inter UI)
+   ============================================================================ */
+
+/* 1. Welcome Screen Display Headline (weight 800, expressive precision) */
+.qb-hero-display {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.35rem + 1.85vw, 2.7rem);
+  line-height: 1.09;
+  font-weight: 800;
+  letter-spacing: -0.036em;
+}
+
+/* 2. Portal Title */
+.qb-portal-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+
+/* 3. Dashboard Main Heading (weight 700, structured authority) */
+.qb-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.12rem + 0.72vw, 1.65rem);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+}
+
+/* 4. Section Heading (weight 600, crisp hierarchy) */
+.qb-section-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+/* 5. KPI Value (Manrope 700 + tabular lining numerals, never wraps) */
+.qb-kpi-value {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: clamp(1.22rem, 1.02rem + 0.82vw, 1.68rem);
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* 6. Financial Amount (distinctive, scannable, non-wrapping) */
+.qb-financial {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+}
+
+/* 7. Table Column Heading */
+.qb-table-head {
+  font-family: var(--font-sans);
+  font-size: 0.71875rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 8. Navigation Label */
+.qb-nav-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+}
+
+/* 9. Form Label */
+.qb-form-label {
+  font-family: var(--font-sans);
+  font-size: 0.78125rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.004em;
+}
+
+.qb-surface {
+  background-color: #ffffff;
+  border: 1px solid #e9e5e0;
+  border-radius: 0.625rem;
+  box-shadow: 0 1px 2px rgba(25, 23, 29, 0.035), 0 4px 12px -4px rgba(25, 23, 29, 0.025);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .qb-surface {
+  background-color: #16151b;
+  border-color: #272430;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.qb-input {
+  background-color: #ffffff;
+  border: 1px solid #dcd7d0;
+  border-radius: 0.5rem;
+  color: #19171d;
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.qb-input:hover:not(:disabled) {
+  border-color: #c2bbb2;
+}
+
+.qb-input:focus {
+  border-color: #70243d;
+  box-shadow: 0 0 0 3px rgba(112, 36, 61, 0.13);
+  outline: none;
+}
+
+.dark .qb-input {
+  background-color: #121116;
+  border-color: #2f2c38;
+  color: #f4f2f0;
+}
+
+.dark .qb-input:hover:not(:disabled) {
+  border-color: #443f50;
+}
+
+.dark .qb-input:focus {
+  border-color: #c96585;
+  box-shadow: 0 0 0 3px rgba(201, 101, 133, 0.18);
+  outline: none;
+}
+
+/* Subtle tactile press feedback for interactive controls */
+.qb-press {
+  transition: transform 130ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.qb-press:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Architectural subtle hairline grid texture for dark executive hero surfaces */
+.qb-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* ============================================================================
+   React Bits Keyframes (QuickBill Burgundy & Muted Gold Palette)
+   ============================================================================ */
+@keyframes qb-shiny-sweep {
+  0% {
+    background-position: 180% center;
+  }
+  100% {
+    background-position: -80% center;
+  }
+}
+
+@keyframes qb-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes qb-star-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes qb-star-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+.qb-shiny-gold {
+  background: linear-gradient(
+    110deg,
+    #d5b36a 32%,
+    #f6e7c1 48%,
+    #d5b36a 64%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: qb-shiny-sweep 5.5s linear infinite;
+}
+
+.qb-gradient-text {
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: qb-gradient-flow var(--qb-grad-speed, 7s) ease infinite;
+}
+
+.qb-star-movement-bottom {
+  animation: qb-star-bottom var(--qb-star-speed, 5.5s) linear infinite alternate;
+}
+
+.qb-star-movement-top {
+  animation: qb-star-top var(--qb-star-speed, 5.5s) linear infinite alternate;
+}
+
+/* Subtle Compositor-Only Micro-Interactions */
+@keyframes qb-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qb-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qb-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.qb-animate-modal {
+  animation: qb-modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.qb-animate-dropdown {
+  animation: qb-dropdown-in 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.qb-animate-toast {
+  animation: qb-toast-in 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-animate-modal,
+  .qb-animate-dropdown,
+  .qb-animate-toast,
+  .qb-shiny-gold,
+  .qb-gradient-text,
+  .qb-star-movement-bottom,
+  .qb-star-movement-top {
+    animation: none !important;
+  }
+  .qb-shiny-gold {
+    background: none;
+    color: #d5b36a;
+  }
+  .qb-press:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(25, 23, 29, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(112, 36, 61, 0.44);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(213, 179, 106, 0.45);
+}
+
+/* Thermal receipt print isolation */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #quickbill-thermal-receipt,
+  #quickbill-thermal-receipt * {
+    visibility: visible;
+  }
+  #quickbill-thermal-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    padding: 8px;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
